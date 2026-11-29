@@ -1,18 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="56" viewBox="0 0 900 56" role="img" aria-label="Evidence room">
-<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#fb923c"/></linearGradient></defs>
 <style>
-.n{font:600 13px 'Fira Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;fill:#f59e0b;letter-spacing:2px}
-.t{font:800 24px 'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif;fill:#f3ece8}
-.s{font:500 13px 'Fira Code','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;fill:#b8a9a3}
-.bar{transform-box:fill-box;transform-origin:left;animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.dot{animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.25}}
+.n{font:700 11px 'Courier New',Courier,'Liberation Mono',monospace;letter-spacing:3px;fill:#e63946}
+.t{font:700 24px Georgia,'Times New Roman',Times,serif;fill:#e9e2d3}
+.s{font:400 12px 'Courier New',Courier,'Liberation Mono',monospace;letter-spacing:2px;fill:#5a4e53}
+.sw{animation:sw 6s ease-in-out infinite}
+@keyframes sw{0%{transform:translateX(-90px);opacity:0}20%{opacity:.8}70%,100%{transform:translateX(900px);opacity:0}}
 </style>
-<rect x=".5" y=".5" width="899" height="55" rx="12" fill="#0c0a0a" stroke="#2e1c1c"/>
-<circle class="dot" cx="26" cy="28" r="4" fill="#f59e0b"/>
-<text class="n" x="42" y="33">// 03</text>
-<text class="t" x="104" y="36">Evidence room</text>
+<rect x=".5" y=".5" width="899" height="55" rx="12" fill="#0d0a0c" stroke="#2a1519"/>
+<g transform="translate(30 28) scale(1.05)"><circle r="10" fill="none" stroke="#c1121f" stroke-width="1.7"/><circle cx="-3.6" cy="-2.6" r="1.5" fill="#c1121f"/><circle cx="3.6" cy="-2.8" r="1.5" fill="#c1121f"/><path d="M-5 2 Q0 7 5 2" fill="none" stroke="#c1121f" stroke-width="1.7" stroke-linecap="round"><animate attributeName="d" dur="7s" begin="2.0999999999999996s" repeatCount="indefinite" values="M-5 2 Q0 7 5 2;M-6.5 0.5 Q0 11.5 6.5 -0.5;M-5 2 Q0 7 5 2" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/></path></g>
+<text class="n" x="54" y="33">FILE 03</text>
+<text class="t" x="142" y="36">Evidence room</text>
 <text class="s" x="874" y="33" text-anchor="end">exhibits</text>
-<rect class="bar" x="14" y="51" width="872" height="3" rx="1.5" fill="url(#g)"/>
+<rect x="14" y="51" width="0" height="1.6" fill="#c1121f"><animate attributeName="width" from="0" to="872" dur="1.8s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/></rect>
+<rect class="sw" x="14" y="50.5" width="80" height="2.6" fill="#e63946" opacity="0"/>
 </svg>
