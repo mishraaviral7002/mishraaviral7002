@@ -39,7 +39,11 @@ def save(name, svg):
 SMOOTH = 'calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"'
 
 
-def ring(r, seed, turns=1.06, n=90):
+import os
+PREVIEW = os.environ.get("PREVIEW") == "1"  # bake final drip positions in for static renders
+
+
+def ring_pts(r, seed, turns=1.06, n=90):
     """A hand-painted circle: low-frequency wobble, ends overlapping like a real brush loop."""
     rnd = random.Random(seed)
     p1, p2 = rnd.uniform(0, 6), rnd.uniform(0, 6)
@@ -49,7 +53,44 @@ def ring(r, seed, turns=1.06, n=90):
         a = -math.pi / 2 + t * turns * 2 * math.pi
         rr = r + 3.2 * math.sin(3 * a + p1) + 1.6 * math.sin(7 * a + p2) + t * 4.5 + rnd.uniform(-.4, .4)
         pts.append((rr * math.cos(a), rr * math.sin(a)))
-    return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+    return pts
+
+
+def ring(r, seed, turns=1.06, n=90):
+    return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in ring_pts(r, seed, turns, n))
+
+
+def bez_y(p0, p1, p2, p3, x):
+    """y of a cubic bezier at the given x (nearest sample)."""
+    best = (1e9, 0)
+    for i in range(0, 1001):
+        t = i / 1000
+        u = 1 - t
+        bx = u**3 * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t**3 * p3[0]
+        by = u**3 * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t**3 * p3[1]
+        if abs(bx - x) < best[0]:
+            best = (abs(bx - x), by)
+    return best[1]
+
+
+def drip(x, y0, length, s, w=5.0, dur=20, color="%RED%"):
+    """A slow paint run: stem creeps down, bead swells at the tip, wet highlight on the bead."""
+    e = s + .16
+    L2 = length * 1.18
+    kt = f"0;{s:.3f};{e:.3f};.92;1"
+    sp = 'calcMode="spline" keySplines="0 0 1 1;.35 0 .65 1;0 0 1 1;0 0 1 1"'
+    fin = y0 + L2 if PREVIEW else y0
+    mv = "" if PREVIEW else (f'<animateTransform attributeName="transform" type="translate" dur="{dur}s" repeatCount="indefinite" '
+                             f'values="0 0;0 0;0 {length:.1f};0 {L2:.1f};0 {L2:.1f}" keyTimes="{kt}" {sp}/>')
+    grow = "" if PREVIEW else (f'<animate attributeName="y2" dur="{dur}s" repeatCount="indefinite" '
+                               f'values="{y0:.1f};{y0:.1f};{y0 + length:.1f};{y0 + L2:.1f};{y0 + L2:.1f}" keyTimes="{kt}" {sp}/>')
+    op = "" if PREVIEW else (f'<animate attributeName="opacity" dur="{dur}s" repeatCount="indefinite" values="0;0;1;1;0" '
+                             f'keyTimes="0;{s:.3f};{s + .02:.3f};.93;1"/>')
+    return (f'<g opacity="{1 if PREVIEW else 0}">{op}'
+            f'<line x1="{x:.1f}" y1="{y0 - 3:.1f}" x2="{x:.1f}" y2="{fin:.1f}" stroke="{color}" stroke-width="{w}" stroke-linecap="round">{grow}</line>'
+            f'<g transform="translate(0 {(L2 if PREVIEW else 0):.1f})">{mv}'
+            f'<ellipse cx="{x:.1f}" cy="{y0:.1f}" rx="{w * 1.08:.1f}" ry="{w * 1.3:.1f}" fill="{color}"/>'
+            f'<ellipse cx="{x - w * .35:.1f}" cy="{y0 - w * .3:.1f}" rx="{w * .26:.1f}" ry="{w * .42:.1f}" fill="#ff9a9a" opacity=".5"/></g></g>')
 
 
 # ───────────────────────── HERO ─────────────────────────
@@ -107,6 +148,7 @@ HERO = """
   <g>
     <animateTransform attributeName="transform" type="scale" values="1;1.018;1" dur="8s" repeatCount="indefinite" __SM__/>
     __FACE__
+    __DRIPS__
     <g><animateTransform attributeName="transform" type="translate" values="0 0;5 1.5;-4 -1;0 0" dur="15s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.33;.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1"/>
       <g opacity="1"><animate attributeName="opacity" dur="20s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;.15;.19;.93;1"/>
         <g class="eyeL"><ellipse cx="-40" cy="-28" rx="10.5" ry="17.5" fill="%RED%"/></g>
@@ -165,6 +207,23 @@ def hero():
     face = (draw(ring(118, 3), "%RED%", 9, .02, .15, 20) +
             draw(ring(116, 11), "%RED%", 3.5, .03, .16, 20, 'stroke-opacity=".55"') +
             draw(smile_a, "%RED%", 9, .20, .31, 20, morph=morph))
+    # drips: three off the lower edge of the face, three off the smile (these ride the smile's morph)
+    pts = ring_pts(118, 3)
+    rim = []
+    for tx, ln, st in [(44, 52, .36), (-14, 82, .44), (-62, 40, .40)]:
+        near = sorted((q for q in pts if q[1] > 40), key=lambda q: abs(q[0] - tx))[:4]
+        rim.append(drip(tx, max(q[1] for q in near) - 1, ln, st, 5.4))
+    A = ((-66, 10), (-50, 70), (50, 74), (68, 8))
+    B = ((-71, 4), (-54, 88), (54, 92), (74, -2))
+    sm = []
+    for tx, ln, st in [(-38, 40, .42), (20, 46, .50), (52, 26, .46)]:
+        ya = bez_y(*A, tx)
+        sm.append(drip(tx, ya + 1, ln, st, 4.4))
+    dy = lambda tx: bez_y(*B, tx) - bez_y(*A, tx)
+    mid = sum(dy(t) for t in (-38, 20, 52)) / 3
+    smile_drips = (f'<g>' + ("" if PREVIEW else f'<animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" '
+                   f'values="0 0;0 {mid:.1f};0 0" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>') + "".join(sm) + '</g>')
+    drips = "".join(rim) + smile_drips
     lines = ["Tyger Tyger.", "Something here is smiling.", "Keep scrolling. It will wait."]
     wh = []
     for i, t in enumerate(lines):
@@ -178,7 +237,7 @@ def hero():
         tags.append(f'<rect x="{x + .5}" y="376.5" width="{w}" height="24" rx="12" fill="none" stroke="%DEEP%"/>'
                     f'<text x="{x + w / 2}" y="392" text-anchor="middle" style="font:700 10px %MONO%;letter-spacing:1.4px;fill:%MUTED%">{label}</text>')
         x += w + 8
-    svg = (HERO.replace("__SM__", SMOOTH).replace("__RING_G__", ring(118, 3)).replace("__FACE__", face)
+    svg = (HERO.replace("__SM__", SMOOTH).replace("__RING_G__", ring(118, 3)).replace("__FACE__", face).replace("__DRIPS__", drips)
            .replace("__DUST__", dust).replace("__WHISPERS__", "".join(wh)).replace("__TAGS__", "".join(tags)))
     save("hero.svg", svg)
 
@@ -314,6 +373,13 @@ def palace():
 # ───────────────────────── FOOTER ─────────────────────────
 def footer():
     a, b = "M60 34 C 260 112 640 112 840 34", "M40 24 C 250 140 650 140 860 24"
+    A = ((60, 34), (260, 112), (640, 112), (840, 34))
+    B = ((40, 24), (250, 140), (650, 140), (860, 24))
+    ds = [(170, 30, .26), (300, 36, .32), (610, 28, .29), (740, 34, .35)]
+    fd = "".join(drip(x, bez_y(*A, x) + 1, ln, st, 4.2) for x, ln, st in ds)
+    fdy = sum(bez_y(*B, x) - bez_y(*A, x) for x, _, _ in ds) / len(ds)
+    fmorph = "" if PREVIEW else (f'<animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" '
+                                 f'values="0 0;0 {fdy:.1f};0 0" {SMOOTH}/>')
     svg = f"""
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="150" viewBox="0 0 900 150" role="img" aria-label="Still smiling.">
 <defs><filter id="fog" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="22"/></filter>
@@ -329,7 +395,8 @@ def footer():
   <animate attributeName="stroke-dashoffset" dur="20s" repeatCount="indefinite" values="1.02;1.02;0;0" keyTimes="0;.04;.2;1"/>
   <animate attributeName="opacity" dur="20s" repeatCount="indefinite" values="1;1;0" keyTimes="0;.93;1"/>
 </path>
-<text class="f" x="450" y="128" text-anchor="middle">STILL SMILING</text>
+<g>{fmorph}{fd}</g>
+<text class="f" x="450" y="138" text-anchor="middle">STILL SMILING</text>
 <rect width="900" height="150" rx="14" fill="url(#vig)"/>
 <rect x=".75" y=".75" width="898.5" height="148.5" rx="13.5" fill="none" stroke="%LINE%" stroke-width="1.5"/>
 </svg>
