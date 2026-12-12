@@ -24,16 +24,16 @@
 <rect x=".5" y=".5" width="429" height="199" rx="14" fill="#0d0a0c" stroke="#2a1519"/>
 <circle class="pl" cx="26" cy="23" r="4" fill="#22c55e"/>
 <text class="hd" x="38" y="27">CODEFORCES · LIVE</text>
-<g class="fu" style="animation-delay:.1s"><text class="big" x="22" y="92">1241</text><text class="rk" x="26" y="116">PUPIL</text></g>
+<g class="fu" style="animation-delay:.1s"><text class="big" x="22" y="92">1200</text><text class="rk" x="26" y="116">PUPIL</text></g>
 <g class="fu" style="animation-delay:.25s">
   <text class="lb" x="236" y="48">MAX RATING</text><text class="vl" x="236" y="70">1241</text>
   <text class="lb" x="330" y="48">MAX RANK</text><text class="vl" x="330" y="70" style="font-size:14px">Pupil</text>
-  <text class="lb" x="236" y="94">CONTESTS</text><text class="vl" x="236" y="116">12</text>
+  <text class="lb" x="236" y="94">CONTESTS</text><text class="vl" x="236" y="116">13</text>
   <text class="lb" x="330" y="94">SOLVED</text><text class="vl" x="330" y="116">180</text>
 </g>
-<path class="area" d="M24.0 176.0 L58.7 163.4 L93.5 153.3 L128.2 148.8 L162.9 145.8 L197.6 142.5 L232.4 140.9 L267.1 141.4 L301.8 140.2 L336.5 143.0 L371.3 143.6 L406.0 140.0 L406 182 L24 182 Z" fill="url(#ar)"/>
-<path class="line" pathLength="1" d="M24.0 176.0 L58.7 163.4 L93.5 153.3 L128.2 148.8 L162.9 145.8 L197.6 142.5 L232.4 140.9 L267.1 141.4 L301.8 140.2 L336.5 143.0 L371.3 143.6 L406.0 140.0"/>
-<circle cx="406.0" cy="140.0" r="3.5" fill="#22c55e"/>
-<circle class="ring" cx="406.0" cy="140.0" r="3.5" fill="none" stroke="#22c55e"/>
+<path class="area" d="M24.0 176.0 L55.8 163.4 L87.7 153.3 L119.5 148.8 L151.3 145.8 L183.2 142.5 L215.0 140.9 L246.8 141.4 L278.7 140.2 L310.5 143.0 L342.3 143.6 L374.2 140.0 L406.0 141.7 L406 182 L24 182 Z" fill="url(#ar)"/>
+<path class="line" pathLength="1" d="M24.0 176.0 L55.8 163.4 L87.7 153.3 L119.5 148.8 L151.3 145.8 L183.2 142.5 L215.0 140.9 L246.8 141.4 L278.7 140.2 L310.5 143.0 L342.3 143.6 L374.2 140.0 L406.0 141.7"/>
+<circle cx="406.0" cy="141.7" r="3.5" fill="#22c55e"/>
+<circle class="ring" cx="406.0" cy="141.7" r="3.5" fill="none" stroke="#22c55e"/>
 <text class="st" x="406" y="192" text-anchor="end">updated 2026-12-12</text>
 </svg>
