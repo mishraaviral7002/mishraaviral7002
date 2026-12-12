@@ -19,8 +19,8 @@
 <g class="fu" style="animation-delay:.1s"><text class="big" x="22" y="92">111</text><text class="lb" x="26" y="116">PROBLEMS SOLVED</text></g>
 <g class="fu" style="animation-delay:0.2s"><text class="dl" x="236" y="52" fill="#22c55e">Easy</text><text class="ct" x="406" y="52" text-anchor="end">43 / 979</text><rect x="236" y="60" width="170" height="6" rx="3" fill="#150e11"/><rect x="236" y="60" width="0" height="6" rx="3" fill="#22c55e"><animate attributeName="width" from="0" to="7.5" dur="1.3s" begin="0.50s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/></rect></g><g class="fu" style="animation-delay:0.3s"><text class="dl" x="236" y="82" fill="#e9e2d3">Medium</text><text class="ct" x="406" y="82" text-anchor="end">55 / 2,160</text><rect x="236" y="90" width="170" height="6" rx="3" fill="#150e11"/><rect x="236" y="90" width="0" height="6" rx="3" fill="#e9e2d3"><animate attributeName="width" from="0" to="4.3" dur="1.3s" begin="0.65s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/></rect></g><g class="fu" style="animation-delay:0.4s"><text class="dl" x="236" y="112" fill="#c1121f">Hard</text><text class="ct" x="406" y="112" text-anchor="end">13 / 999</text><rect x="236" y="120" width="170" height="6" rx="3" fill="#150e11"/><rect x="236" y="120" width="0" height="6" rx="3" fill="#c1121f"><animate attributeName="width" from="0" to="2.2" dur="1.3s" begin="0.80s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/></rect></g>
 <g class="fu" style="animation-delay:.4s">
-  <text class="lb" x="26" y="146">GLOBAL RANK</text><text class="vl" x="26" y="168">#1,592,259</text>
+  <text class="lb" x="26" y="146">GLOBAL RANK</text><text class="vl" x="26" y="168">#1,592,983</text>
   <text class="lb" x="170" y="146">CONTEST RATING</text><text class="vl" x="170" y="168">1414</text>
 </g>
-<text class="st" x="406" y="192" text-anchor="end">updated 2026-12-11</text>
+<text class="st" x="406" y="192" text-anchor="end">updated 2026-12-12</text>
 </svg>
