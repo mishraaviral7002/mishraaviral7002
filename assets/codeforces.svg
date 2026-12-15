@@ -35,5 +35,5 @@
 <path class="line" pathLength="1" d="M24.0 176.0 L55.8 163.4 L87.7 153.3 L119.5 148.8 L151.3 145.8 L183.2 142.5 L215.0 140.9 L246.8 141.4 L278.7 140.2 L310.5 143.0 L342.3 143.6 L374.2 140.0 L406.0 141.7"/>
 <circle cx="406.0" cy="141.7" r="3.5" fill="#22c55e"/>
 <circle class="ring" cx="406.0" cy="141.7" r="3.5" fill="none" stroke="#22c55e"/>
-<text class="st" x="406" y="192" text-anchor="end">updated 2026-12-14</text>
+<text class="st" x="406" y="192" text-anchor="end">updated 2026-12-15</text>
 </svg>
